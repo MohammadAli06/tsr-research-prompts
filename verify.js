@@ -15,3 +15,14 @@ for (const url of urls) {
 const full = await fetch(passage("alvahy:p:f1cde55e6b8cb4aae777dff12e3b952a"));
 assert(full.ok);
 console.log("Full passage", full.status);
+import { lookup } from "./api/passages.js";
+for (const link of urls.slice(0, 8)) {
+  const { passages } = await lookup({ link });
+  assert(
+    passages.length && passages.every((p) => p.text.trim() && !p.snippets),
+  );
+  console.log("Complete records", passages.length, passages[0].source);
+  const original = passages[0];
+  const direct = await lookup({ link: passage(original.id) });
+  assert.equal(direct.passages[0].text, original.text);
+}

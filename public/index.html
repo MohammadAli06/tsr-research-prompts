@@ -37,7 +37,8 @@
     <main class="wrap">
       <h1>Islamic Research Prompt Generator</h1>
       <p>
-        Build a prompt with TSR reader links, then paste it into your AI app.
+        Build a prompt with reader links or complete TSR passages, then paste it
+        into your AI app.
       </p>
       <form id="builder">
         <label for="question">Research question</label>
@@ -87,6 +88,41 @@
           placeholder="Detect from question"
           maxlength="300"
         />
+        <div class="grid">
+          <fieldset>
+            <legend>Prompt content</legend>
+            <div class="tabs">
+              <label
+                ><input
+                  type="radio"
+                  name="format"
+                  value="links"
+                  checked
+                />Links</label
+              ><label
+                ><input
+                  id="sourceMode"
+                  type="radio"
+                  name="format"
+                  value="text"
+                />Full passages</label
+              >
+            </div>
+            <small
+              >Full passages searches TSR using your terms or verse
+              references.</small
+            >
+          </fieldset>
+          <div>
+            <label
+              ><input type="checkbox" id="ai" /> Suggest keywords with AI</label
+            ><small
+              >Sends your question to OpenCode. Leave off to use the local
+              dictionary.</small
+            >
+          </div>
+        </div>
+        <p role="status" id="notice"></p>
         <p id="error" role="alert"></p>
         <button class="primary" id="generate">Generate prompt ↓</button>
       </form>
@@ -96,8 +132,19 @@
         <div id="links"></div>
         <button id="add">+ Add reader link</button>
         <p id="problem" role="alert"></p>
+        <div id="selection" hidden>
+          <h2>Select passages</h2>
+          <p>
+            TSR receives search terms and verse or passage IDs. Select the full
+            records to include.
+          </p>
+          <button id="find">Search TSR</button>
+          <p role="status" id="progress"></p>
+          <div id="records"></div>
+        </div>
         <h2>Research prompt</h2>
         <textarea id="output" readonly rows="12"></textarea>
+        <p id="length" role="status"></p>
         <div class="actions">
           <button id="copy" class="primary">Copy prompt</button
           ><button id="share">Share</button>
@@ -106,10 +153,7 @@
         <div id="apps" class="actions"></div>
         <p role="status" id="status"></p>
       </section>
-      <footer>
-        Your question stays in this browser until you copy or share it. Always
-        verify citations in the reader.
-      </footer>
+      <footer>Verify citations in the reader before using them.</footer>
     </main>
   </body>
 </html>

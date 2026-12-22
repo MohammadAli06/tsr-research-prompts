@@ -244,3 +244,37 @@ footer {
     margin: 0;
   }
 }
+article {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+  overflow-wrap: anywhere;
+}
+article p,
+details {
+  margin-bottom: 0.5rem;
+}
+details div {
+  white-space: pre-wrap;
+  line-height: 1.9;
+  margin: 1rem 0;
+}
+summary,
+article label {
+  cursor: pointer;
+}
+#length,
+#progress,
+#notice:not(:empty) {
+  margin-top: 0.7rem;
+}
+#notice:empty {
+  display: none;
+}
+#selection {
+  margin-bottom: 1.5rem;
+}
+#length,
+article a,
+summary {
+  font-size: 0.9rem;
+}
