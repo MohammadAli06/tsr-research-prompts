@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TSR Islamic Research Prompt Generator</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <strong
+          ><svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"
+            />
+          </svg>
+          TSR Collections</strong
+        >
+        <a
+          href="https://tsr-hadith-reader.vercel.app/collections"
+          target="_blank"
+          rel="noopener"
+          >Collections ↗</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Islamic Research Prompt Generator</h1>
+      <p>
+        Build a prompt with TSR reader links, then paste it into your AI app.
+      </p>
+      <form id="builder">
+        <label for="question">Research question</label>
+        <textarea
+          id="question"
+          required
+          rows="3"
+          dir="auto"
+          maxlength="1500"
+          placeholder="What do narrations say about the importance of Namaz?"
+        ></textarea>
+        <div class="examples">
+          Try <button type="button">Importance of Namaz</button
+          ><button type="button">Ghadir from Sunni books</button
+          ><button type="button">Tafsir of Ayatul Kursi</button>
+        </div>
+        <div class="grid">
+          <div>
+            <label for="mode">Research mode</label
+            ><select id="mode"></select>
+          </div>
+          <fieldset>
+            <legend>Sources</legend>
+            <div class="tabs">
+              <label
+                ><input
+                  type="radio"
+                  name="scope"
+                  value="Auto"
+                  checked
+                />Auto</label
+              >
+              <label
+                ><input type="radio" name="scope" value="Manual" />Manual</label
+              >
+              <label><input type="radio" name="scope" value="All" />All</label>
+            </div>
+          </fieldset>
+        </div>
+        <div id="manual" hidden></div>
+        <label for="keywords"
+          >Arabic keywords <small>Optional · separate with commas</small></label
+        >
+        <input
+          id="keywords"
+          dir="auto"
+          placeholder="Detect from question"
+          maxlength="300"
+        />
+        <p id="error" role="alert"></p>
+        <button class="primary" id="generate">Generate prompt ↓</button>
+      </form>
+      <section id="result" hidden>
+        <h2 tabindex="-1">Reader links</h2>
+        <p id="hint"></p>
+        <div id="links"></div>
+        <button id="add">+ Add reader link</button>
+        <p id="problem" role="alert"></p>
+        <h2>Research prompt</h2>
+        <textarea id="output" readonly rows="12"></textarea>
+        <div class="actions">
+          <button id="copy" class="primary">Copy prompt</button
+          ><button id="share">Share</button>
+        </div>
+        <h3>Copy and open</h3>
+        <div id="apps" class="actions"></div>
+        <p role="status" id="status"></p>
+      </section>
+      <footer>
+        Your question stays in this browser until you copy or share it. Always
+        verify citations in the reader.
+      </footer>
+    </main>
+  </body>
+</html>

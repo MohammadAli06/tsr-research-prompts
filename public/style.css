@@ -1,0 +1,246 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --fg: #1d1d1b;
+  --muted: #5d5a52;
+  --line: #ded9cd;
+  --paper: white;
+  --green: #0b5d52;
+  --soft: #e4efeb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151513;
+    --fg: #eeeeea;
+    --muted: #b3afa4;
+    --line: #48463f;
+    --paper: #1e1e1b;
+    --green: #7fd6c6;
+    --soft: #213632;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    1rem/1.55 system-ui,
+    sans-serif;
+}
+.wrap {
+  max-width: 51rem;
+  margin: auto;
+  padding: 0 1.25rem;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.row,
+strong,
+.actions,
+.examples,
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.row {
+  justify-content: space-between;
+  min-height: 4.3rem;
+  font-size: 0.93rem;
+}
+strong,
+a,
+.examples button {
+  color: var(--green);
+}
+h1 {
+  font-size: clamp(1.85rem, 5vw, 2.45rem);
+  letter-spacing: -0.04em;
+  line-height: 1.16;
+  margin: 1.25em 0 0.3em;
+}
+p,
+footer,
+small,
+.examples {
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+}
+form,
+section,
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.6rem 0;
+  margin-top: 1.8rem;
+}
+label,
+legend,
+h3 {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  font-size: 0.96rem;
+}
+small {
+  font-weight: 400;
+  margin-left: 0.45rem;
+}
+button,
+input,
+select,
+textarea,
+.tabs {
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0.7rem 0.85rem;
+  min-width: 0;
+}
+textarea,
+select,
+input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+}
+textarea {
+  resize: vertical;
+}
+button,
+.tabs label {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+button:hover,
+select:hover {
+  border-color: var(--green);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary {
+  background: var(--green);
+  color: var(--bg);
+  border-color: var(--green);
+  padding-inline: 1.4rem;
+}
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.examples,
+.actions {
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+}
+.examples button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+.grid {
+  display: grid;
+  gap: 1.15rem;
+  margin: 1.5rem 0;
+}
+fieldset,
+legend {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin-inline: 0;
+}
+.tabs {
+  display: flex;
+  padding: 3px;
+}
+.tabs label {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  padding: 0.52rem;
+  margin: 0;
+  border-radius: 4px;
+}
+.tabs input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.tabs label:has(:checked) {
+  background: var(--soft);
+  color: var(--green);
+}
+.tabs label:focus-within {
+  outline: 2px solid var(--green);
+}
+#manual {
+  margin-bottom: 1.4rem;
+}
+#manual small {
+  display: block;
+  margin: 0 0 0.65rem 1.6rem;
+}
+input {
+  accent-color: var(--green);
+}
+[role="alert"] {
+  color: light-dark(#a13820, #ffa591);
+  margin: 0.6rem 0;
+}
+#generate {
+  margin-top: 0.65rem;
+}
+h2 {
+  margin: 0 0 0.6rem;
+}
+.link {
+  margin-bottom: 0.7rem;
+}
+.link input,
+#output,
+footer {
+  font-size: 0.9rem;
+}
+.link a {
+  min-width: 6rem;
+  font-size: 0.85rem;
+}
+#add {
+  margin-bottom: 1.3rem;
+}
+#status {
+  margin-top: 1rem;
+}
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 599px) {
+  #generate {
+    width: 100%;
+  }
+  .examples {
+    gap: 0.35rem 0.7rem;
+  }
+  small {
+    display: block;
+    margin: 0;
+  }
+}

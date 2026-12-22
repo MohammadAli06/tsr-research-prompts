@@ -1,0 +1,17 @@
+{
+  "name": "tsr-research-prompts",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test test.js",
+    "build": "node --check public/app.js && npm test && node build.js",
+    "verify": "node verify.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3"
+  }
+}
