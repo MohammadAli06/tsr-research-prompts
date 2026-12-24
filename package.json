@@ -13,5 +13,8 @@
   "devDependencies": {
     "jsdom": "^31.3.0",
     "prettier": "^3.10.3"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
   }
 }
