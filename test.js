@@ -36,7 +36,22 @@ test("form, link edits, clipboard and stale output", async (t) => {
   await import("./public/app.js");
   const get = (id) => document.getElementById(id);
   document.querySelector(".examples button").click();
-  get("generate").click();
+  t.mock.method(globalThis, "fetch", async (_, { body }) => {
+    const link = JSON.parse(body).link;
+    if (!link.includes("collection=kol")) throw Error("offline");
+    return Response.json({
+      passages: [{ id: "kol:p:real", text: "private sample" }],
+    });
+  });
+  await get("builder").onsubmit({ preventDefault() {} });
+  const output = get("output").value;
+  assert.ok(output.includes(passage("kol:p:real")));
+  assert.ok(
+    output.indexOf(passage("kol:p:real")) < output.indexOf(reader + "/search"),
+  );
+  assert.ok(output.includes("collection=bakri"));
+  assert.ok(!output.includes("private sample"));
+  assert.match(get("hint").textContent, /Some searches/);
   assert.equal(get("keywords").value, "الصلاة");
   const link = get("links").querySelector("input");
   link.value = passage("kol:p:abc");

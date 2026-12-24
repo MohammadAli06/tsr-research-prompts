@@ -178,19 +178,50 @@ form.onsubmit = async (event) => {
     );
     keywords.value = result.keywords.join("، ");
     inferred = !custom;
+    let links = result.links;
+    let hint = "Editing a link clears the selection. Search again to refresh.";
+    if (!el("sourceMode").checked) {
+      el("generate").disabled = true;
+      const notice = el("notice").textContent;
+      el("notice").textContent = [notice, "Finding direct passage links..."]
+        .filter(Boolean)
+        .join(" ");
+      const results = await Promise.allSettled(
+        links.map((link) => request("passages", { link })),
+      );
+      if (current !== revision) return;
+      el("notice").textContent = notice;
+      const direct = [];
+      const unresolved = [];
+      const searches = [];
+      results.forEach((result, index) => {
+        const record = result.value?.passages?.[0];
+        if (record) {
+          direct.push(passage(record.id));
+          searches.push(links[index]);
+        } else unresolved.push(links[index]);
+      });
+      links = [...new Set([...direct, ...unresolved, ...searches])].slice(0, 8);
+      hint = direct.length
+        ? "Direct links show the first available passage per search. Check relevance before copying."
+        : "No direct passages loaded. Only search or verse links are available.";
+      if (direct.length && unresolved.length)
+        hint += " Some searches returned no full passage.";
+      hint +=
+        " If your AI cannot open links, choose Full passages and generate again.";
+    }
     list.replaceChildren();
-    result.links.forEach(appendLink);
+    links.forEach(appendLink);
     el("hint").textContent =
-      (result.limited ? "Showing the first eight links. " : "") +
-      (el("sourceMode").checked
-        ? "Editing a link clears the selection. Search again to refresh."
-        : "Edit or remove links to update the prompt.");
+      (result.limited ? "Showing the first eight links. " : "") + hint;
     update();
     el("result").hidden = false;
     el("result").querySelector("h2").focus();
     if (el("sourceMode").checked) await findPassages();
   } catch (error) {
-    el("error").textContent = error.message;
+    if (current === revision) el("error").textContent = error.message;
+  } finally {
+    if (current === revision) el("generate").disabled = false;
   }
 };
 

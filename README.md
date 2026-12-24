@@ -6,7 +6,7 @@ A standalone prompt builder for the [TSR HTML reader](https://tsr-hadith-reader.
 
 Enter a question such as “Importance of Namaz” or “Tafsir of Ayatul Kursi”. General mode infers likely sources. Pick a specific research mode or use Manual to control the selection. Arabic keywords override dictionary suggestions. Verse links support AlVahy and AlTafsir. AlTafsir searches use the Bakri collection with a source filter.
 
-Generate up to eight links, review them and edit the URLs before copying. Copy and open places the prompt on the clipboard and opens the chosen app. Paste it there yourself. The browser may require clipboard permission.
+Links mode sends keywords or verse references to TSR through the server. It includes the first available full record URL per search, then unresolved searches and remaining discovery links as space permits. Check relevance before copying. Generate up to eight links, review them and edit the URLs before copying. Copy and open places the prompt on the clipboard and opens the chosen app. Paste it there yourself. The browser may require clipboard permission.
 
 ## Full passages
 
